@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SVS – підготовка до тесту</title>
+<meta name="claude:search" content="Візуальний тренажер до тесту зі статики (Statika ve stavebnictví): схеми, епюри V і M, кольорові příhradoviny, епюри напружень і форми vzpěru, з короткими поясненнями та прихованими розв'язками. Схоже на робочий зошит із картинками.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070f26);--ink:light-dark(#0b1f4b,#e8ecf7);--band:#0b1f4b;--acc:#e0115f;--tah:#1f6feb;--pan:light-dark(#f1f3f9,#0f1c3d);--mut:light-dark(#4a5677,#9aa6c6);--ln:light-dark(#d5dae8,#22325c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+.w{max-width:1100px;margin:auto;padding:0 18px}
+.scroll{overflow-x:auto}
+.a{color:var(--acc)}.b{color:var(--tah)}
+svg{font-family:"Red Hat Text",sans-serif}
+svg .k{stroke:currentColor;fill:none}svg .t{fill:currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--band);color:#fff;padding:30px 0 22px}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{max-width:62ch;color:#c9d2ec;margin:0 0 12px}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}nav a{color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:#c9d2ec;margin-bottom:12px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px}
+</style>
+<header><div class="w">
+<h1>Статика в картинках: 12 задач</h1>
+<p>Кожна задача: схема → «суть одним рядком» → розв'язуєш сам → відкриваєш розв'язок із епюрою.</p>
+<div class="legend"><span><i style="background:#1f6feb"></i>tah (розтяг, +)</span><span><i style="background:#e0115f"></i>tlak (стиск, −) / навантаження</span></div>
+<nav class="scroll"><a href="#tahak">Шпаргалка</a><a href="#z1">Сили</a><a href="#z2">Určitost</a><a href="#z3">V, M</a><a href="#z7">Příhradovina</a><a href="#z9">Průřez</a><a href="#z10">Napětí</a><a href="#z12">Vzpěr</a></nav>
+</div></header>
+
+<style>
+section{padding:26px 0;border-bottom:1px solid var(--ln)}
+h2{font-size:clamp(24px,3.4vw,32px)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.c{background:var(--pan);border-radius:8px;padding:12px 14px}
+.c h3{font-size:17px}.c svg{width:100%;height:auto;display:block;margin:4px 0 6px}
+.c p{margin:.2em 0;font-size:15px}
+.f{font-family:"Cambria Math","STIX Two Math",serif;font-size:17px}
+.sut{border-left:4px solid var(--acc);padding:6px 12px;margin:10px 0;font-weight:600;max-width:75ch}
+</style>
+<section id="tahak"><div class="w">
+<h2>Шпаргалка: 6 картинок замість 6 лекцій</h2>
+<div class="g">
+
+<div class="c"><h3>Опори = скільки реакцій</h3>
+<svg viewBox="0 0 300 90" font-size="11">
+<g class="k" stroke-width="1.5"><path d="M30 40 l-12 20 h24z"/><line x1="14" y1="66" x2="46" y2="66"/>
+<path d="M130 40 l-12 20 h24z"/><line x1="114" y1="60" x2="146" y2="60" stroke-dasharray="3 2"/>
+<line x1="230" y1="20" x2="230" y2="70" stroke-width="3"/><path d="M230 25 l-8 8 M230 37 l-8 8 M230 49 l-8 8 M230 61 l-8 8"/></g>
+<g stroke="#e0115f" stroke-width="2" fill="none"><line x1="30" y1="40" x2="30" y2="14"/><line x1="130" y1="40" x2="130" y2="14"/><line x1="130" y1="40" x2="104" y2="40"/>
+<line x1="230" y1="45" x2="270" y2="45"/><line x1="245" y1="45" x2="245" y2="18"/><path d="M262 30 a14 14 0 1 1 -4 24"/></g>
+<text class="t" x="0" y="84">posuvný = 1</text><text class="t" x="100" y="84">pevný = 2</text><text class="t" x="200" y="84">vetknutí = 3</text></svg>
+<p><b>Určitost:</b> кількість реакцій + внутр. зв'язків = 3 × кількість прутів. Příhradovina: <span class="f">2s = p + r</span>.</p></div>
+
+<div class="c"><h3>q → V → M (Schwedler)</h3>
+<svg viewBox="0 0 300 110" font-size="11">
+<text class="t" x="0" y="16">q</text><rect x="20" y="6" width="260" height="12" fill="#e0115f" opacity=".25"/>
+<text class="t" x="0" y="52">V</text><line class="k" x1="20" y1="50" x2="280" y2="50"/><polyline points="20,30 280,70" class="k" stroke-width="2"/><circle cx="150" cy="50" r="4" fill="#e0115f"/>
+<text class="t" x="0" y="92">M</text><line class="k" x1="20" y1="80" x2="280" y2="80"/><path d="M20 80 Q150 132 280 80" class="k" stroke-width="2"/><line x1="150" y1="50" x2="150" y2="106" stroke="#e0115f" stroke-dasharray="3 3"/>
+</svg>
+<p><b>V = 0 → M максимальний.</b> Схил M = значення V. q рівне → V пряма похила → M парабола.</p></div>
+
+<div class="c"><h3>Сила F → «сходинка» у V</h3>
+<svg viewBox="0 0 300 110" font-size="11">
+<line x1="110" y1="2" x2="110" y2="20" stroke="#e0115f" stroke-width="2"/><path d="M105 14 l5 8 5-8z" fill="#e0115f"/>
+<text class="t" x="0" y="42">V</text><line class="k" x1="20" y1="40" x2="280" y2="40"/><polyline class="k" stroke-width="2" points="20,26 110,26 110,60 280,60"/>
+<text class="t" x="0" y="82">M</text><line class="k" x1="20" y1="80" x2="280" y2="80"/><polyline class="k" stroke-width="2" points="20,80 110,106 280,80"/>
+</svg>
+<p>Без q між силами: V сталий, M — прямі. Злам M там, де сила.</p></div>
+
+<div class="c"><h3>Готові випадки</h3>
+<p class="f">Prostý + q: M = ql²/8, V = ql/2</p>
+<p class="f">Prostý + F посередині: M = Fl/4</p>
+<p class="f">Konzola + F: M = −F·l</p>
+<p class="f">Konzola + q: M = −ql²/2</p>
+<p>M креслимо з боку <b>розтягнутих</b> волокон. Konzola → епюра зверху.</p></div>
+
+<div class="c"><h3>Переріз: σ і τ</h3>
+<svg viewBox="0 0 300 100" font-size="11">
+<rect x="20" y="10" width="40" height="80" class="k" stroke-width="2"/><line x1="10" y1="50" x2="70" y2="50" stroke="#e0115f" stroke-dasharray="4 3"/>
+<polygon points="130,10 105,10 130,50 155,90 130,90" fill="#e0115f" fill-opacity=".2" stroke="#e0115f"/><line class="k" x1="130" y1="5" x2="130" y2="95"/><text class="t" x="100" y="8">σ</text>
+<path d="M230 10 Q275 50 230 90" fill="#1f6feb" fill-opacity=".2" stroke="#1f6feb"/><line class="k" x1="230" y1="5" x2="230" y2="95"/><text class="t" x="236" y="8">τ</text></svg>
+<p><span class="f">σ = M/W</span> — макс. на краях, 0 на осі. <span class="f">τ = V·S/(I·b)</span> — макс. на осі, 0 на краях.</p></div>
+
+<div class="c"><h3>Vzpěr: довжина «напівхвилі»</h3>
+<svg viewBox="0 0 300 100" font-size="11">
+<g class="k" stroke-width="2"><path d="M30 90 Q50 50 30 10"/><path d="M100 90 Q100 40 120 10"/><path d="M170 90 Q170 50 185 30 Q190 18 175 10"/><path d="M245 90 Q245 75 255 50 Q265 25 255 10"/></g>
+<g class="t"><text x="12" y="100">1,0·l</text><text x="88" y="100">2,0·l</text><text x="158" y="100">0,7·l</text><text x="236" y="100">0,5·l</text></g></svg>
+<p><span class="f">P<sub>cr</sub> = π²EI/l<sub>eff</sub>²</span>, <span class="f">λ = l<sub>eff</sub>/i</span>, <span class="f">N<sub>Rd</sub> = A·f<sub>d</sub>·φ</span>. Береш <b>слабку вісь</b>.</p></div>
+</div></div></section>
+
+<style>
+.z h2 small{font-size:15px;color:var(--mut);font-family:"Red Hat Text";font-weight:400;margin-left:8px}
+.z .tx{max-width:75ch;margin:.3em 0}
+figure{margin:10px 0;background:var(--pan);border-radius:8px;padding:10px}
+figure svg{width:100%;height:auto;max-width:600px;display:block}
+details{margin-top:12px;border-left:4px solid var(--tah);background:var(--pan);border-radius:0 8px 8px 0}
+summary{cursor:pointer;padding:12px 14px;font-weight:600;min-height:44px}
+summary:focus-visible{outline:2px solid var(--acc)}
+details>div{padding:0 16px 14px}details p{margin:.35em 0}
+details figure{background:var(--bg)}
+.ans{font-weight:600;color:var(--acc)}
+table{border-collapse:collapse;font-size:15px}td,th{border-bottom:1px solid var(--ln);padding:4px 10px;text-align:left}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+
+<section id="z1" class="z"><div class="w">
+<h2>1. Výslednice sil <small>5 хв</small></h2>
+<p class="tx">F₁ = 10 kN під 0°, F₂ = 15 kN під 120°, F₃ = 8 kN під 225°. Знайди R і кут.</p>
+<div class="sut">Суть: розклади кожну силу на «вправо» і «вгору», склади окремо, потім Піфагор.</div>
+<details><summary>Розв'язок</summary><div>
+<figure><svg viewBox="0 0 400 200" font-size="12">
+<line class="k" x1="20" y1="130" x2="380" y2="130" stroke-dasharray="3 3"/><line class="k" x1="200" y1="10" x2="200" y2="195" stroke-dasharray="3 3"/>
+<g stroke-width="2.5"><line x1="200" y1="130" x2="280" y2="130" stroke="currentColor"/><line x1="200" y1="130" x2="140" y2="26" stroke="currentColor"/><line x1="200" y1="130" x2="155" y2="175" stroke="currentColor"/>
+<line x1="200" y1="130" x2="175" y2="71" stroke="#e0115f" stroke-width="4"/></g>
+<g class="t"><text x="284" y="122">F₁ 10</text><text x="110" y="22">F₂ 15</text><text x="120" y="190">F₃ 8</text></g>
+<text x="120" y="76" fill="#e0115f" font-weight="600">R = 7,98</text><text x="210" y="100" fill="#e0115f">113,3°</text></svg></figure>
+<p class="f">R<sub>x</sub> = 10 − 7,5 − 5,66 = −3,16 &nbsp; R<sub>y</sub> = 0 + 12,99 − 5,66 = 7,33</p>
+<p class="f">R = √(3,16² + 7,33²) = <span class="ans">7,98 kN</span>; R<sub>x</sub>&lt;0, R<sub>y</sub>&gt;0 → II квадрант → α = 180 − 66,7 = <span class="ans">113,3°</span></p>
+</div></details></div></section>
+
+<section id="z2" class="z"><div class="w">
+<h2>2. Statická určitost <small>5 хв</small></h2>
+<figure><svg viewBox="0 0 600 170" font-size="12">
+<g class="k" stroke-width="2.5"><line x1="20" y1="40" x2="160" y2="40"/><line x1="220" y1="40" x2="360" y2="40"/><line x1="410" y1="40" x2="590" y2="40"/></g>
+<g class="k" stroke-width="1.5"><path d="M20 40 l-10 16 h20z"/><path d="M160 40 l-10 16 h20z"/><line x1="148" y1="60" x2="172" y2="60"/>
+<line x1="220" y1="20" x2="220" y2="60" stroke-width="3"/><path d="M220 26 l-7 7 M220 38 l-7 7 M220 50 l-7 7"/><path d="M360 40 l-10 16 h20z"/><line x1="348" y1="60" x2="372" y2="60"/>
+<path d="M410 40 l-10 16 h20z"/><path d="M490 40 l-10 16 h20z"/><line x1="478" y1="60" x2="502" y2="60"/><path d="M590 40 l-10 16 h20z"/><line x1="578" y1="60" x2="602" y2="60"/></g>
+<circle cx="530" cy="40" r="5" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
+<g class="t" font-weight="600"><text x="70" y="90">А</text><text x="285" y="90">Б</text><text x="495" y="90">В (Gerber)</text></g>
+<g class="k" stroke-width="2"><polyline points="60,150 100,110 140,150 180,110 220,150 60,150"/><line x1="100" y1="110" x2="180" y2="110"/>
+<polyline points="330,150 330,110 400,110 400,150 470,150 470,110 400,110"/><line x1="330" y1="150" x2="400" y2="150"/><line x1="330" y1="110" x2="400" y2="150"/></g>
+<g class="t" font-weight="600"><text x="120" y="168">Г: s=5, p=7</text><text x="360" y="168">Д: s=6, p=8</text></g></svg></figure>
+<p class="tx">Příhradoviny Г і Д мають pevný + posuvný kloub (r = 3). Що з них určité?</p>
+<div class="sut">Суть: рахуй «скільки треба заблокувати» vs «скільки заблоковано».</div>
+<details><summary>Розв'язок</summary><div>
+<table><tr><th></th><th>треба</th><th>є</th><th>Результат</th></tr>
+<tr><td>А</td><td>3</td><td>2+1 = 3</td><td class="ans">určitá</td></tr>
+<tr><td>Б</td><td>3</td><td>3+1 = 4</td><td class="ans">1× neurčitá</td></tr>
+<tr><td>В</td><td>2·3 = 6</td><td>2+1+1 + kloub 2 = 6</td><td class="ans">určitá</td></tr>
+<tr><td>Г</td><td>2·5 = 10</td><td>7+3 = 10</td><td class="ans">určitá</td></tr>
+<tr><td>Д</td><td>2·6 = 12</td><td>8+3 = 11</td><td class="ans">mechanismus</td></tr></table>
+<p>Д: у правому квадраті немає діагоналі — він «складається» як паралелограм.</p>
+</div></details></div></section>
+
+<section id="z3" class="z"><div class="w">
+<h2>3. Реакції + V, M простого nosníku <small>20 хв</small></h2>
+<figure><svg viewBox="0 0 440 130" font-size="12">
+<line x1="40" y1="70" x2="400" y2="70" class="k" stroke-width="3"/>
+<path d="M40 70 l-10 18 h20z M400 70 l-10 18 h20z" class="k"/><line class="k" x1="388" y1="93" x2="412" y2="93"/>
+<line x1="160" y1="22" x2="160" y2="64" stroke="#e0115f" stroke-width="2"/><path d="M154 56 l6 10 6-10z" fill="#e0115f"/><text x="166" y="28" fill="#e0115f">F=10 kN</text>
+<line x1="110" y1="70" x2="150" y2="70" stroke="#e0115f" stroke-width="2"/><path d="M146 65 l10 5 -10 5z" fill="#e0115f"/><text x="100" y="60" fill="#e0115f">H=5</text>
+<rect x="220" y="44" width="180" height="20" fill="#e0115f" opacity=".2"/><text x="270" y="38" fill="#e0115f">q=4 kN/m</text>
+<g class="t"><text x="34" y="112">a</text><text x="396" y="112">b</text><text x="95" y="125">2 m</text><text x="185" y="125">1 m</text><text x="300" y="125">3 m</text></g></svg></figure>
+<p class="tx">Знайди реакції, накресли V і M, знайди M<sub>max</sub>.</p>
+<div class="sut">Суть: q заміни на одну силу Q = q·довжина в її центрі → ΣM до a дає R<sub>b</sub> → ΣF<sub>y</sub> дає R<sub>a</sub>. Далі йди зліва і «складай» сили — це V.</div>
+<details><summary>Розв'язок</summary><div>
+<p class="f">Q = 12 kN у x = 4,5 &nbsp;→&nbsp; ΣM<sub>a</sub>: −10·2 − 12·4,5 + 6R<sub>b</sub> = 0 → R<sub>b</sub> = <span class="ans">12,33</span>, R<sub>a</sub> = <span class="ans">9,67</span>, R<sub>ax</sub> = <span class="ans">5 kN ←</span></p>
+<figure><svg viewBox="0 0 440 250" font-size="12">
+<text class="t" x="2" y="64">V</text><line class="k" x1="40" y1="60" x2="400" y2="60"/>
+<polygon points="40,60 40,21 160,21 160,60" fill="#1f6feb" fill-opacity=".2" stroke="#1f6feb"/>
+<polygon points="160,60 160,62 220,62 400,109 400,60" fill="#e0115f" fill-opacity=".2" stroke="#e0115f"/>
+<text class="t" x="70" y="16">+9,67</text><text class="t" x="166" y="78">−0,33</text><text class="t" x="340" y="124">−12,33</text>
+<circle cx="160" cy="60" r="5" fill="#e0115f"/><text x="120" y="52" fill="#e0115f" font-size="11">V міняє знак</text>
+<text class="t" x="2" y="152">M</text><line class="k" x1="40" y1="150" x2="400" y2="150"/>
+<polyline points="40,150 160,208 220,207 280,200 310,192 340,181 370,167 400,150" fill="#1f6feb" fill-opacity=".15" stroke="currentColor" stroke-width="2"/>
+<line x1="160" y1="60" x2="160" y2="215" stroke="#e0115f" stroke-dasharray="4 3"/><text x="130" y="232" fill="#e0115f" font-weight="600">Mmax = 19,33</text></svg></figure>
+<p>M<sub>max</sub> = площа V зліва до нуля = 9,67·2 = <span class="ans">19,33 kNm</span>. N = +5 kN (tah) на 0–2, далі 0.</p>
+</div></details></div></section>
+
+<section id="z5" class="z"><div class="w">
+<h2>4. Nosník s převislým koncem <small>12 хв</small></h2>
+<figure><svg viewBox="0 0 440 110" font-size="12">
+<line x1="40" y1="60" x2="390" y2="60" class="k" stroke-width="3"/>
+<path d="M40 60 l-10 18 h20z M290 60 l-10 18 h20z" class="k"/><line class="k" x1="278" y1="83" x2="302" y2="83"/>
+<rect x="40" y="36" width="250" height="18" fill="#e0115f" opacity=".2"/><text x="130" y="30" fill="#e0115f">q = 3 kN/m</text>
+<line x1="390" y1="20" x2="390" y2="54" stroke="#e0115f" stroke-width="2"/><path d="M384 46 l6 10 6-10z" fill="#e0115f"/><text x="396" y="30" fill="#e0115f">6 kN</text>
+<g class="t"><text x="34" y="98">a</text><text x="286" y="98">b</text><text x="150" y="106">5 m</text><text x="330" y="106">2 m</text></g></svg></figure>
+<p class="tx">Реакції, де M<sub>max</sub> у полі, скільки M над b.</p>
+<div class="sut">Суть: консоль «тягне» вниз за b → над b від'ємний момент (розтягнутий верх). У полі шукай V = 0.</div>
+<details><summary>Розв'язок</summary><div>
+<p class="f">ΣM<sub>a</sub>: −15·2,5 − 6·7 + 5R<sub>b</sub> = 0 → R<sub>b</sub> = <span class="ans">15,9</span>; R<sub>a</sub> = 21 − 15,9 = <span class="ans">5,1 kN</span></p>
+<figure><svg viewBox="0 0 440 230" font-size="12">
+<text class="t" x="2" y="64">V</text><line class="k" x1="40" y1="60" x2="390" y2="60"/>
+<polygon points="40,60 40,40 125,60" fill="#1f6feb" fill-opacity=".2" stroke="#1f6feb"/>
+<polygon points="125,60 290,100 290,60" fill="#e0115f" fill-opacity=".2" stroke="#e0115f"/>
+<polygon points="290,60 290,36 390,36 390,60" fill="#1f6feb" fill-opacity=".2" stroke="#1f6feb"/>
+<g class="t"><text x="44" y="34">5,1</text><text x="250" y="116">−9,9</text><text x="330" y="30">+6</text><text x="108" y="76">x=1,7</text></g>
+<text class="t" x="2" y="174">M</text><line class="k" x1="40" y1="170" x2="390" y2="170"/>
+<polyline points="40,170 90,188 125,192 140,191 190,179 240,152 290,110 390,170" fill="#1f6feb" fill-opacity=".12" stroke="currentColor" stroke-width="2"/>
+<text x="100" y="212" fill="#e0115f" font-weight="600">+4,34</text><text x="298" y="122" fill="#e0115f" font-weight="600">−12</text>
+<line x1="125" y1="60" x2="125" y2="195" stroke="#e0115f" stroke-dasharray="4 3"/></svg></figure>
+<p class="f">V = 5,1 − 3x = 0 → x = 1,7 m; M<sub>max</sub> = 5,1·1,7 − 3·1,7²/2 = <span class="ans">4,34 kNm</span>; M<sub>b</sub> = −6·2 = <span class="ans">−12 kNm</span></p>
+</div></details></div></section>
+
+<section id="z6" class="z"><div class="w">
+<h2>5. Konzola <small>5 хв</small></h2>
+<figure><svg viewBox="0 0 340 100" font-size="12">
+<line x1="40" y1="15" x2="40" y2="85" class="k" stroke-width="4"/><path d="M40 20 l-9 9 M40 34 l-9 9 M40 48 l-9 9 M40 62 l-9 9 M40 76 l-9 9" class="k"/>
+<line x1="40" y1="55" x2="280" y2="55" class="k" stroke-width="3"/><rect x="40" y="33" width="240" height="16" fill="#e0115f" opacity=".2"/>
+<line x1="280" y1="5" x2="280" y2="49" stroke="#e0115f" stroke-width="2"/><path d="M274 41 l6 10 6-10z" fill="#e0115f"/>
+<text x="120" y="28" fill="#e0115f">q = 2</text><text x="288" y="18" fill="#e0115f">F = 8 kN</text><text class="t" x="150" y="80">3 m</text></svg></figure>
+<div class="sut">Суть: рахуй з вільного кінця — реакції не потрібні. M у стіні = «все навантаження × його плече».</div>
+<details><summary>Розв'язок</summary><div>
+<figure><svg viewBox="0 0 340 230" font-size="12">
+<text class="t" x="2" y="84">V</text><line class="k" x1="40" y1="80" x2="280" y2="80"/>
+<polygon points="40,80 40,24 280,48 280,80" fill="#1f6feb" fill-opacity=".2" stroke="#1f6feb"/><text class="t" x="44" y="20">14</text><text class="t" x="262" y="44">8</text>
+<text class="t" x="2" y="214">M</text><line class="k" x1="40" y1="210" x2="280" y2="210"/>
+<polyline points="40,210 40,111 120,150 200,183 280,210" fill="#e0115f" fill-opacity=".15" stroke="currentColor" stroke-width="2"/><text x="48" y="130" fill="#e0115f" font-weight="600">−33</text></svg></figure>
+<p class="f">R<sub>y</sub> = 8 + 6 = <span class="ans">14 kN</span>; M = −(8·3 + 6·1,5) = <span class="ans">−33 kNm</span> (епюра зверху — розтягнутий верх)</p>
+</div></details></div></section>
+
+<section id="z7" class="z"><div class="w">
+<h2>6. Příhradovina <small>20 хв</small></h2>
+<figure><svg viewBox="0 0 440 190" font-size="12">
+<g class="k" stroke-width="2.5"><line x1="40" y1="130" x2="400" y2="130"/><line x1="40" y1="130" x2="130" y2="40"/><line x1="130" y1="40" x2="220" y2="130"/><line x1="220" y1="130" x2="310" y2="40"/><line x1="310" y1="40" x2="400" y2="130"/><line x1="130" y1="40" x2="310" y2="40"/></g>
+<g class="t"><circle cx="40" cy="130" r="4"/><circle cx="220" cy="130" r="4"/><circle cx="400" cy="130" r="4"/><circle cx="130" cy="40" r="4"/><circle cx="310" cy="40" r="4"/></g>
+<path d="M40 130 l-10 18 h20z M400 130 l-10 18 h20z" class="k"/><line class="k" x1="388" y1="153" x2="412" y2="153"/>
+<line x1="310" y1="0" x2="310" y2="32" stroke="#e0115f" stroke-width="2"/><path d="M304 24 l6 10 6-10z" fill="#e0115f"/><text x="318" y="16" fill="#e0115f">20 kN</text>
+<line x1="70" y1="40" x2="120" y2="40" stroke="#e0115f" stroke-width="2"/><path d="M116 35 l10 5 -10 5z" fill="#e0115f"/><text x="60" y="30" fill="#e0115f">10 kN</text>
+<g class="t"><text x="22" y="134">a</text><text x="214" y="150">c</text><text x="410" y="134">b</text><text x="124" y="64">d</text><text x="304" y="64">e</text><text x="120" y="180">2 m</text><text x="300" y="180">2 m</text><text x="414" y="90">1 m</text></g></svg></figure>
+<p class="tx">Діагоналі 45°. Реакції і сили у всіх 7 прутах.</p>
+<div class="sut">Суть: кожен вузол — «маленька рівновага» (Σ→ = 0, Σ↑ = 0). Починай з вузла, де лише 2 невідомі (a або b). Силу в пруті завжди малюй <b>від вузла</b>: вийшло + → tah, − → tlak.</div>
+<details><summary>Розв'язок</summary><div>
+<p class="f">ΣM<sub>a</sub>: −20·3 − 10·1 + 4B<sub>y</sub> = 0 → B<sub>y</sub> = <span class="ans">17,5</span>; A<sub>y</sub> = <span class="ans">2,5</span>; A<sub>x</sub> = <span class="ans">10 ←</span></p>
+<figure><svg viewBox="0 0 440 175" font-size="12" font-weight="600">
+<g stroke-width="5"><line x1="40" y1="130" x2="220" y2="130" stroke="#1f6feb"/><line x1="220" y1="130" x2="400" y2="130" stroke="#1f6feb"/><line x1="40" y1="130" x2="130" y2="40" stroke="#e0115f"/><line x1="130" y1="40" x2="220" y2="130" stroke="#1f6feb"/><line x1="220" y1="130" x2="310" y2="40" stroke="#e0115f"/><line x1="310" y1="40" x2="400" y2="130" stroke="#e0115f" stroke-width="9"/><line x1="130" y1="40" x2="310" y2="40" stroke="#e0115f" stroke-width="7"/></g>
+<text x="110" y="150" fill="#1f6feb">+12,5</text><text x="290" y="150" fill="#1f6feb">+17,5</text><text x="40" y="80" fill="#e0115f">−3,54</text><text x="178" y="80" fill="#1f6feb">+3,54</text><text x="220" y="80" fill="#e0115f">−3,54</text><text x="362" y="80" fill="#e0115f">−24,75</text><text x="196" y="32" fill="#e0115f">−15</text>
+<g fill="#e0115f"><line x1="40" y1="168" x2="40" y2="140" stroke="#e0115f" stroke-width="2"/><text x="46" y="168">2,5</text><line x1="400" y1="168" x2="400" y2="140" stroke="#e0115f" stroke-width="2"/><text x="350" y="168">17,5</text></g></svg></figure>
+<p><b>a:</b> ↑ 2,5 + S<sub>ad</sub>·0,707 = 0 → S<sub>ad</sub> = −3,54; → −10 + S<sub>ac</sub> − 2,5 = 0 → S<sub>ac</sub> = 12,5</p>
+<p><b>d:</b> ↑ S<sub>dc</sub> = +3,54; → 10 + 2,5 + 2,5 + S<sub>de</sub> = 0 → S<sub>de</sub> = −15</p>
+<p><b>b:</b> ↑ 17,5 + S<sub>eb</sub>·0,707 = 0 → S<sub>eb</sub> = −24,75; → S<sub>cb</sub> = 17,5. <b>c:</b> S<sub>ce</sub> = −3,54</p>
+<p><b>Průsečná (перевірка):</b> розріж de, ce, cb, права частина, ΣM<sub>e</sub>: 17,5·1 − S<sub>cb</sub>·1 = 0 → <span class="ans">17,5 tah</span> ✓</p>
+<p>Інтуїція: верхній пояс завжди стиснутий, нижній — розтягнутий (як балка: M+ тягне низ).</p>
+</div></details></div></section>
+
+<section id="z8" class="z"><div class="w">
+<h2>7. Nulové pruty — 3 правила в картинках <small>3 хв</small></h2>
+<figure><svg viewBox="0 0 600 140" font-size="12">
+<g class="k" stroke-width="3"><line x1="30" y1="100" x2="130" y2="100"/><line x1="130" y1="100" x2="130" y2="20"/>
+<line x1="220" y1="100" x2="380" y2="100"/><line x1="300" y1="100" x2="300" y2="30"/>
+<line x1="450" y1="100" x2="560" y2="100"/><line x1="560" y1="100" x2="520" y2="30"/></g>
+<g stroke="#e0115f" stroke-width="5" stroke-dasharray="6 4"><line x1="30" y1="100" x2="130" y2="100"/><line x1="130" y1="100" x2="130" y2="20"/><line x1="300" y1="100" x2="300" y2="30"/><line x1="560" y1="100" x2="520" y2="30"/></g>
+<g class="t"><circle cx="130" cy="100" r="5"/><circle cx="300" cy="100" r="5"/><circle cx="560" cy="100" r="5"/></g>
+<line x1="560" y1="100" x2="600" y2="100" stroke="#1f6feb" stroke-width="2"/><path d="M594 95 l8 5 -8 5z" fill="#1f6feb"/>
+<g class="t"><text x="20" y="128">2 прути, без сили → обидва 0</text><text x="210" y="128">3 прути, 2 на прямій → 3-й = 0</text><text x="430" y="128">сила вздовж 1-го → 2-й = 0</text></g></svg></figure>
+<p class="tx">Червоний пунктир = нульовий прут. Логіка: у вузлі немає нічого, що врівноважило б силу в цьому напрямку.</p>
+</div></section>
+
+<section id="z9" class="z"><div class="w">
+<h2>8. T-průřez: těžiště, I (Steiner) <small>15 хв</small></h2>
+<figure><svg viewBox="0 0 300 250" font-size="12" style="max-width:300px">
+<rect x="40" y="20" width="200" height="20" fill="#1f6feb" fill-opacity=".25" class="k" stroke-width="2"/>
+<rect x="130" y="40" width="20" height="180" fill="#e0115f" fill-opacity=".2" class="k" stroke-width="2"/>
+<g class="t"><text x="100" y="14">200 × 20</text><text x="156" y="140">20 × 180</text><text x="250" y="34">①</text><text x="156" y="160">②</text></g></svg></figure>
+<p class="tx">Знайди A, y<sub>t</sub> від низу, I<sub>x</sub>, W зверху і знизу.</p>
+<div class="sut">Суть: těžiště — це «середнє зважене» центрів частин. I кожної частини = власне (bh³/12) + «штраф за відстань» A·c². Далекі частини дають майже весь I.</div>
+<details><summary>Розв'язок</summary><div>
+<table><tr><th></th><th>A [mm²]</th><th>y<sub>i</sub></th><th>власне I</th><th>c = |y<sub>i</sub>−y<sub>t</sub>|</th><th>A·c²</th></tr>
+<tr><td>①</td><td>4000</td><td>190</td><td>0,13·10⁶</td><td>47,4</td><td>8,98·10⁶</td></tr>
+<tr><td>②</td><td>3600</td><td>90</td><td>9,72·10⁶</td><td>52,6</td><td>9,97·10⁶</td></tr></table>
+<p class="f">y<sub>t</sub> = (4000·190 + 3600·90)/7600 = <span class="ans">142,6 mm</span> &nbsp; I = <span class="ans">28,8·10⁶ mm⁴</span></p>
+<p class="f">W<sub>h</sub> = I/57,4 = <span class="ans">502·10³ mm³</span>; W<sub>d</sub> = I/142,6 = <span class="ans">202·10³ mm³</span></p>
+</div></details></div></section>
+
+<section id="z10" class="z"><div class="w">
+<h2>9. Napětí σ і τ на T-průřezu <small>12 хв</small></h2>
+<p class="tx">Переріз із задачі 8, prostý nosník l = 4 m, q = 5 kN/m. σ у горі/низу посередині, τ<sub>max</sub> біля опори.</p>
+<div class="sut">Суть: σ — це «нахилена пряма» через neutrální osu (0 на осі). Чим далі волокно — тим більше. τ — навпаки: максимум на осі, нуль на краях, а у вузькій стоїні вона стрибає вгору.</div>
+<details><summary>Розв'язок</summary><div>
+<p class="f">M = ql²/8 = 10 kNm, V = ql/2 = 10 kN</p>
+<figure><svg viewBox="0 0 560 250" font-size="12">
+<rect x="40" y="30" width="200" height="20" class="k" stroke-width="2"/><rect x="130" y="50" width="20" height="180" class="k" stroke-width="2"/>
+<line x1="20" y1="87" x2="540" y2="87" stroke="#e0115f" stroke-dasharray="5 4"/><text x="20" y="80" fill="#e0115f" font-size="11">n.o.</text>
+<line class="k" x1="330" y1="25" x2="330" y2="235"/>
+<polygon points="330,30 290,30 330,87" fill="#e0115f" fill-opacity=".25" stroke="#e0115f"/>
+<polygon points="330,87 429,230 330,230" fill="#1f6feb" fill-opacity=".25" stroke="#1f6feb"/>
+<text x="262" y="24" fill="#e0115f" font-weight="600">−19,9</text><text x="400" y="246" fill="#1f6feb" font-weight="600">+49,5 MPa</text><text class="t" x="336" y="20">σ</text>
+<line class="k" x1="470" y1="25" x2="470" y2="235"/>
+<path d="M470 30 L475 50 L519 50 Q526 87 519 110 Q500 190 470 230" fill="#1f6feb" fill-opacity=".2" stroke="#1f6feb"/>
+<text x="500" y="82" class="t" font-weight="600">3,53</text><text class="t" x="476" y="20">τ</text></svg></figure>
+<p class="f">σ<sub>h</sub> = −10/0,502·10⁻³ = <span class="ans">−19,9 MPa</span>; σ<sub>d</sub> = 10/0,202·10⁻³ = <span class="ans">+49,5 MPa</span></p>
+<p class="f">S (стоїна під віссю) = 20·142,6·71,3 = 203·10³ mm³ → τ = 10·0,203·10⁻³/(2,88·10⁻⁵·0,02) = <span class="ans">3,53 MPa</span></p>
+<p>Одиниці: kN і m → результат у kPa, /1000 = MPa.</p>
+</div></details></div></section>
+
+<section id="z11" class="z"><div class="w">
+<h2>10. Osová síla + W<sub>el</sub> / W<sub>pl</sub> <small>5 хв</small></h2>
+<p class="tx">а) Kruhový prut d = 20 mm, N = 50 kN, S235 — витримає? б) Obdélník 100 × 200 mm, S235: M<sub>Rd,el</sub> і M<sub>Rd,pl</sub>.</p>
+<figure><svg viewBox="0 0 360 140" font-size="12" style="max-width:420px">
+<rect x="20" y="10" width="30" height="100" class="k" stroke-width="2"/>
+<polygon points="120,10 90,10 120,60 150,110 120,110" fill="#e0115f" fill-opacity=".2" stroke="#e0115f"/><line class="k" x1="120" y1="5" x2="120" y2="115"/><text class="t" x="70" y="134">pružný: bh²/6</text>
+<polygon points="260,10 230,10 230,60 290,60 290,110 260,110" fill="#1f6feb" fill-opacity=".2" stroke="#1f6feb"/><line class="k" x1="260" y1="5" x2="260" y2="115"/><text class="t" x="210" y="134">plastický: bh²/4</text></svg></figure>
+<div class="sut">Суть: пластичний стан = весь переріз «на межі», тому несе в 1,5× більше (для obdélníka).</div>
+<details><summary>Розв'язок</summary><div>
+<p class="f">а) A = 314 mm², σ = 50 000/314 = <span class="ans">159 MPa &lt; 235 ✓</span></p>
+<p class="f">б) W<sub>el</sub> = 666,7·10³ mm³ → <span class="ans">156,7 kNm</span>; W<sub>pl</sub> = 1000·10³ mm³ → <span class="ans">235 kNm</span></p>
+</div></details></div></section>
+
+<section id="z12" class="z"><div class="w">
+<h2>11. Euler + vzpěrná únosnost <small>12 хв</small></h2>
+<p class="tx">Dřevěný sloup 100 × 150 mm, l = 4 m, E = 10 000 MPa, f<sub>d</sub> = 15 MPa. а) P<sub>cr</sub> для 4 uložení. б) λ (kloub–kloub). в) N<sub>Rd</sub>, якщо φ = 0,16.</p>
+<div class="sut">Суть: сила, при якій стрижень «вигинається дугою». Удвічі довша дуга → у 4 рази менша сила (l² у знаменнику). Вигинається завжди туди, де він тонший.</div>
+<details><summary>Розв'язок</summary><div>
+<figure><svg viewBox="0 0 480 200" font-size="12">
+<g class="k" stroke-width="1" stroke-dasharray="3 3"><line x1="60" y1="20" x2="60" y2="170"/><line x1="170" y1="20" x2="170" y2="170"/><line x1="280" y1="20" x2="280" y2="170"/><line x1="390" y1="20" x2="390" y2="170"/></g>
+<g class="k" stroke-width="3"><path d="M60 170 Q100 95 60 20"/><path d="M170 170 Q170 70 205 20"/><path d="M280 170 Q280 95 300 55 Q310 30 280 20"/><path d="M390 170 Q390 140 405 95 Q420 50 390 20"/></g>
+<g class="k"><path d="M50 182 l10 -12 10 12z"/><path d="M50 8 l10 12 10-12z"/><path d="M270 8 l10 12 10-12z"/></g>
+<g stroke="currentColor" stroke-width="5"><line x1="150" y1="172" x2="190" y2="172"/><line x1="260" y1="172" x2="300" y2="172"/><line x1="370" y1="172" x2="410" y2="172"/><line x1="370" y1="18" x2="410" y2="18"/></g>
+<g class="t"><text x="36" y="198">β=1 · 77 kN</text><text x="140" y="198">β=2 · 19 kN</text><text x="246" y="198">β=0,7 · 157 kN</text><text x="356" y="198">β=0,5 · 308 kN</text></g></svg></figure>
+<p class="f">Слабка вісь: I = 150·100³/12 = 1,25·10⁻⁵ m⁴, i = 0,289·0,1 = 0,0289 m</p>
+<p class="f">P<sub>cr</sub> = π²·10⁷·1,25·10⁻⁵/4² = <span class="ans">77,1 kN</span> (E у kPa!)</p>
+<p class="f">λ = 4/0,0289 = <span class="ans">138,6</span>; N<sub>Rd</sub> = 0,015·15 000·0,16 = <span class="ans">36 kN</span></p>
+</div></details></div></section>
+
+<section id="z13" class="z"><div class="w">
+<h2>12. Průměr sloupu z λ <small>3 хв</small></h2>
+<p class="tx">Kruhový sloup vetknutý dole, volný nahoře, l = 8 m, хочемо λ = 120. d = ?</p>
+<div class="sut">Суть: йдемо формулою назад: λ → i → d (для кола i = d/4).</div>
+<details><summary>Розв'язок</summary><div>
+<p class="f">l<sub>eff</sub> = 2·8 = 16 m → i = 16/120 = 0,133 m → d = 4i = 0,533 → <span class="ans">volíme 550 mm</span></p>
+</div></details></div></section>
+
+<style>footer{background:var(--band);color:#c9d2ec;padding:20px 0;font-size:14px}</style>
+<footer><div class="w">Числа в задачах вигадані для практики, розв'язки перераховані. Мало часу → роби 3, 4, 6, 8, 11.</div></footer>
+</body></html>
